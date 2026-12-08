@@ -3,7 +3,6 @@ def ler_arquivo(caminho):
         for linha in f:
             print(linha.strip())
 
-
 def main():
     nome_arquivo = input("Digite o nome do arquivo (ex: dados.txt): ").strip()
     if not nome_arquivo:
@@ -22,7 +21,6 @@ def main():
 
         print(f"\nConteúdo de '{nome_arquivo}':")
         ler_arquivo(nome_arquivo)
-
 
 if __name__ == "__main__":
     main()

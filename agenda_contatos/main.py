@@ -1,4 +1,3 @@
-import agendas
 from agendas import Agenda
 
 def mostrar_menu():
@@ -12,7 +11,11 @@ def mostrar_menu():
     print("0. Sair")
 
 def main():
-    agenda = Agenda()
+    try:
+        agenda = Agenda()
+    except ValueError as erro:
+        print(f"Erro ao iniciar: {erro}")
+        return
 
     while True:
         mostrar_menu()
@@ -44,7 +47,7 @@ def main():
 
                 if ordenados:
                     for contato in ordenados:
-                    print(contato)
+                        print(contato)
                 else:
                      print("Nenhum contato cadastrado.")
 
@@ -53,7 +56,7 @@ def main():
 
                 if ordenados: 
                     for contato in ordenados:
-                    print(contato)
+                        print(contato)
                 else:
                     print("Nenhum contato cadastrado.")
 
@@ -106,7 +109,8 @@ def main():
                 else:
                     print("Nada alterado.")
             else:
-                
+                print("Nada alterado.")
+
         elif opcao == "0":
             print("Saindo da agenda...")
             break

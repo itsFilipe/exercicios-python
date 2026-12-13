@@ -1,4 +1,5 @@
 import json
+import os
 
 class Contato:
     def __init__(self, nome, telefone, email):
@@ -40,6 +41,13 @@ class Agenda:
                 self.contatos = [Contato.from_dict(item) for item in dados]
         except FileNotFoundError:
             self.contatos = []
+        except json.JSONDecodeError as erro:
+            os.replace(self.arquivo, f"{self.arquivo}.bak")
+            self.contatos = []
+            raise ValueError(
+                f"O arquivo '{self.arquivo}' estava corrompido. "
+                f"Um backup foi salvo como '{self.arquivo}.bak'."
+            ) from erro
 
     def salvar(self):
         dados = [contato.to_dict() for contato in self.contatos]

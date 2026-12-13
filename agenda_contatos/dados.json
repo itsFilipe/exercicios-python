@@ -1,0 +1,77 @@
+[
+    {
+        "nome": "Filipe",
+        "telefone": "10",
+        "email": "@"
+    },
+    {
+        "nome": "Scott",
+        "telefone": "14",
+        "email": "@"
+    },
+    {
+        "nome": "Ana Paula Souza",
+        "telefone": "16991234567",
+        "email": "ana.souza@exemplo.com"
+    },
+    {
+        "nome": "Carlos Eduardo Lima",
+        "telefone": "11987654321",
+        "email": "carlos.lima@exemplo.com"
+    },
+    {
+        "nome": "Mariana Costa",
+        "telefone": "(16) 99234-5678",
+        "email": "mariana.costa@exemplo.com"
+    },
+    {
+        "nome": "João Pedro Alves",
+        "telefone": "1636214400",
+        "email": "joao.alves@exemplo.com"
+    },
+    {
+        "nome": "Beatriz Rocha",
+        "telefone": "21976543210",
+        "email": "bia.rocha@exemplo.com"
+    },
+    {
+        "nome": "Lucas Ferreira",
+        "telefone": "19988776655",
+        "email": "lucas.f@exemplo.com"
+    },
+    {
+        "nome": "Fernanda Oliveira",
+        "telefone": "16993456789",
+        "email": "fernanda.oliveira@exemplo.com"
+    },
+    {
+        "nome": "Rafael Mendes",
+        "telefone": "31991112233",
+        "email": "rafael.mendes@exemplo.com"
+    },
+    {
+        "nome": "Filipe Martins",
+        "telefone": "16994567890",
+        "email": "filipe.martins@exemplo.com"
+    },
+    {
+        "nome": "Camila Ribeiro",
+        "telefone": "41984445566",
+        "email": "camila.ribeiro@exemplo.com"
+    },
+    {
+        "nome": "Gustavo Henrique",
+        "telefone": "16995678901",
+        "email": "gustavo.h@exemplo.com"
+    },
+    {
+        "nome": "Patrícia Nogueira",
+        "telefone": "1132145599",
+        "email": "patricia.nogueira@exemplo.com"
+    },
+    {
+        "nome": "Bruno Carvalho",
+        "telefone": "",
+        "email": ""
+    }
+]

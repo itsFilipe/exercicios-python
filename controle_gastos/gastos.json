@@ -1,0 +1,22 @@
+[
+    {
+        "categoria": "alimentacao",
+        "descricao": "Almoço no restaurante",
+        "valor": 45.5
+    },
+    {
+        "categoria": "transporte",
+        "descricao": "Uber para o trabalho",
+        "valor": 20.0
+    },
+    {
+        "categoria": "familia",
+        "descricao": "Presente de aniversário",
+        "valor": 100.0
+    },
+    {
+        "categoria": "familia",
+        "descricao": "Pratos para cara",
+        "valor": 10.9
+    }
+]

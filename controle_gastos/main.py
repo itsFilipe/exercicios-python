@@ -8,33 +8,72 @@ def main():
     print("====================================")
     
     while True:
-        print("Escolha uma opcao: ")
-        print("1 - Visualizar")
-        print("2 - Registrar")
-        print("3 - Editar")
-        print("4 - Remover")
-        print("0 - Sair")
+        menu()
         opcao = input()
 
         if opcao == "1":
-            print(controle_gastos)
+            menu_visualizacao()
+            opcao_visualizacao = input()
+            opcao_visualizacao(opcao_visualizacao, controle_gastos)
         elif opcao == "2":
             print("Digite as informacoes")
             descricao = input("Descricao: ")
             valor = float(input("Valor: "))
 
             print("Escolha uma categoria: ")
-            for categoria in Categorias:
-                print(f"{categoria.value} - {categoria.name}")
+            Categorias.listar()
             categoria = input()
             print(f"Categoria selecionada: {categoria}")
 
             controle_gastos.adicionar_gasto(categoria, descricao, valor)
             print("Gasto registrado com sucesso!")
         elif opcao == "3":
-            print("Funcao de editar ainda nao implementada.")
+            print(controle_gastos)
+            indice = int(input("Digite o código do gasto que deseja editar: "))
+
+            print("=========================================================")  
+            print("Editando gasto. Deixe em branco e aperte Enter para manter o valor atual.")
+            print("=========================================================")
+
+            for categoria in Categorias:
+                print(f"{categoria.value} - {categoria.name}")
+            nova_categoria = input()
+
+            nova_descricao = input("Nova descricao: ").strip()
+            novo_valor     = float(input("Novo valor: "))
+
+            editado = controle_gastos.editar(
+                indice,
+                nv_categoria=nova_categoria or None,
+                nv_descricao=nova_descricao or None,
+                nv_valor=novo_valor or None,
+            )
+
+            if editado:
+                print("Gasto atualizado com sucesso.")
+            else:
+                print("Gasto não encontrado.")  
+
         elif opcao == "4":
-            print("Funcao de remover ainda nao implementada.")   
+            print(controle_gastos)
+
+            indice = int(input("Digite o código do gasto que deseja remover: "))
+
+            print("=========================================================")  
+            print("Excluindo gasto")
+            print("=========================================================")
+
+            removido = controle_gastos.excluir(
+                indice,
+                nv_categoria=None,
+                nv_descricao=None,
+                nv_valor=None,
+            )
+            if removido:
+                print("Gasto removido com sucesso.")    
+            else:
+                print("Gasto não encontrado.")
+
         elif opcao == "0":
             print("Saindo do programa...")
             break       
@@ -42,6 +81,45 @@ def main():
             print("Opcao invalida.")
 
     print("Obrigado por usar o controle de gastos!")
+
+def menu():
+    print("Escolha uma opcao: ")
+    print("1 - Visualizar")
+    print("2 - Registrar")
+    print("3 - Editar")
+    print("4 - Remover")
+    print("0 - Sair")
+
+def menu_visualizacao():
+    print("Escolha uma opcao: ")
+    print("1 - Visualizar por categoria")
+    print("2 - Visualizar por descricao")
+    print("3 - Visualizar por valor")
+    print("4 - Visualizar todos")
+    print("0 - Voltar")
+
+def opcao_visualizacao(opcao, controle_gastos):
+    if opcao == "1":
+        print("Escolha uma categoria: ")
+        Categorias.listar()
+        try:
+            escolha = int(input("Digite o número da categoria: "))
+            categoria_selecionada = Categorias.selecionar(escolha)
+            controle_gastos.visualizar_por_categoria(categoria_selecionada)
+        except ValueError:
+            print("Opção inválida.")
+    elif opcao == "2":
+        descricao = input("Digite a descrição do gasto: ")
+        controle_gastos.visualizar_por_descricao(descricao)
+    elif opcao == "3":
+        valor = float(input("Digite o valor do gasto: "))
+        controle_gastos.visualizar_por_valor(valor)
+    elif opcao == "4":
+        print(controle_gastos)
+    elif opcao == "0":
+        return
+    else:
+        print("Opção inválida.")
 
 if __name__ == "__main__":
     main()

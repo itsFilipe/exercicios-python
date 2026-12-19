@@ -1,10 +1,5 @@
 [
     {
-        "categoria": "alimentacao",
-        "descricao": "Almoço no restaurante",
-        "valor": 45.5
-    },
-    {
         "categoria": "transporte",
         "descricao": "Uber para o trabalho",
         "valor": 20.0

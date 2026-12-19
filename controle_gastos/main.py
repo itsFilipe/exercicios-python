@@ -32,28 +32,30 @@ def main():
             print(controle_gastos)
             indice = int(input("Digite o código do gasto que deseja editar: "))
 
-            print("=========================================================")  
+            print("=========================================================")
             print("Editando gasto. Deixe em branco e aperte Enter para manter o valor atual.")
             print("=========================================================")
 
-            for categoria in Categorias:
-                print(f"{categoria.value} - {categoria.name}")
-            nova_categoria = input()
+            Categorias.listar()
+            nova_categoria_str = input("Nova categoria (número): ").strip()
+            nova_categoria = Categorias.selecionar(int(nova_categoria_str)) if nova_categoria_str else None
 
             nova_descricao = input("Nova descricao: ").strip()
-            novo_valor     = float(input("Novo valor: "))
+
+            novo_valor_str = input("Novo valor: ").strip()
+            novo_valor = float(novo_valor_str) if novo_valor_str else None
 
             editado = controle_gastos.editar(
                 indice,
-                nv_categoria=nova_categoria or None,
+                nv_categoria=nova_categoria,
                 nv_descricao=nova_descricao or None,
-                nv_valor=novo_valor or None,
+                nv_valor=novo_valor,
             )
 
             if editado:
                 print("Gasto atualizado com sucesso.")
             else:
-                print("Gasto não encontrado.")  
+                print("Gasto não encontrado.")
 
         elif opcao == "4":
             print(controle_gastos)

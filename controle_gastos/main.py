@@ -14,18 +14,19 @@ def main():
         if opcao == "1":
             menu_visualizacao()
             opcao_visualizacao = input()
-            opcao_visualizacao(opcao_visualizacao, controle_gastos)
+            visualizar_por_opcao(opcao_visualizacao, controle_gastos)
         elif opcao == "2":
             print("Digite as informacoes")
             descricao = input("Descricao: ")
             valor = float(input("Valor: "))
 
-            print("Escolha uma categoria: ")
             Categorias.listar()
-            categoria = input()
-            print(f"Categoria selecionada: {categoria}")
+            escolha = int(input("Digite o número da categoria: "))
+            categoria_selecionada = Categorias.selecionar(escolha)
 
-            controle_gastos.adicionar_gasto(categoria, descricao, valor)
+            print(f"Categoria selecionada: {categoria_selecionada}")
+
+            controle_gastos.adicionar_gasto(categoria_selecionada, descricao, valor)
             print("Gasto registrado com sucesso!")
         elif opcao == "3":
             print(controle_gastos)
@@ -63,14 +64,10 @@ def main():
             print("Excluindo gasto")
             print("=========================================================")
 
-            removido = controle_gastos.excluir(
-                indice,
-                nv_categoria=None,
-                nv_descricao=None,
-                nv_valor=None,
-            )
+            removido = controle_gastos.excluir(indice)
+
             if removido:
-                print("Gasto removido com sucesso.")    
+                    print("Gasto removido com sucesso.")    
             else:
                 print("Gasto não encontrado.")
 
@@ -98,7 +95,7 @@ def menu_visualizacao():
     print("4 - Visualizar todos")
     print("0 - Voltar")
 
-def opcao_visualizacao(opcao, controle_gastos):
+def visualizar_por_opcao(opcao, controle_gastos):
     if opcao == "1":
         print("Escolha uma categoria: ")
         Categorias.listar()

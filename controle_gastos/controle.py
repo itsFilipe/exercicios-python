@@ -1,4 +1,5 @@
 import json
+import os
 from enum import StrEnum, auto
 
 class Categorias(StrEnum):
@@ -93,7 +94,7 @@ class ControleGastos:
             print("Índice inválido.")
             return False
 
-    def excluir(self, indice, nv_categoria, nv_descricao, nv_valor):
+    def excluir(self, indice):
         if 0 <= indice < len(self.gastos):
             self.gastos.pop(indice)
             self.salvar()

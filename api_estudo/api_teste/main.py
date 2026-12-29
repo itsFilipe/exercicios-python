@@ -116,3 +116,8 @@ print("---"*20)
 ## Usando uma Session, defina o cabeçalho Authorization: Bearer abc123 uma única vez 
 ## e faça duas chamadas a https://httpbin.org/bearer
 ## mostrando o status e o token recebido pelo servidor.
+with requests.Session() as sessao:
+    sessao.headers["Authorization"] = "Bearer abc123"
+    for _ in range(2):
+        resposta = sessao.get("https://httpbin.org/bearer", timeout=10)
+        print(resposta.status_code, resposta.json()["token"])

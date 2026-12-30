@@ -8,3 +8,7 @@ __pycache__/
 
 # Testes
 .pytest_cache/
+
+# Arquivos de log
+*.log
+*.csv

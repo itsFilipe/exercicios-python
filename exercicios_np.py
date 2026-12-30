@@ -169,3 +169,88 @@ print(f"Tamanho: {sensor.size}")
 print(f"Mínimo: {np.round(np.min(sensor), 2)}")
 print(f"Máximo: {np.round(np.max(sensor), 2)}")
 print("---" * 15)
+
+# exercicio 19 - np.pad() - Espelha/preenche os valores nas bordas do array. Útil para suavização de sinais.
+# Dado arr = np.array([10, 20, 30, 40]), aplique np.pad(arr, pad_width=1, mode="reflect")
+arr = np.array([10, 20, 30, 40])
+arr_padded = np.pad(arr, pad_width=1, mode="reflect")
+print(arr_padded)   
+print("---" * 15)
+
+# exercicio 20 - sliding_window_view() - Cria uma visão deslizante do array, útil para operações de suavização e filtragem.
+# Dado arr = np.array([1, 2, 3, 4, 5]), crie janelas de tamanho 3 
+# usando sliding_window_view(arr, window_shape=3) e imprima o resultado.
+from numpy.lib.stride_tricks import sliding_window_view
+arr = np.array([1, 2, 3, 4, 5])
+janelas = sliding_window_view(arr, window_shape=3)
+print(janelas)
+print("---" * 15)
+
+# exercicio 21 - np.median() - Calcula a mediana de um array. Útil para detectar valores atípicos.
+# Dada a matriz janelas = np.array([[10, 50, 12], [20, 21, 22]]), 
+# calcule a mediana de cada linha usando np.median(janelas, axis=1).
+janelas = np.array([[10, 50, 12], [20, 21, 22]])
+medianas = np.median(janelas, axis=1)
+print(medianas)
+print("---" * 15)
+
+# exercicio 22 - np.abs() - Calcula o valor absoluto de cada elemento do array. Útil para medir a diferença entre valores.
+# Dado diff = np.array([-6.0, 2.5, -12.0, 0.5]), 
+# calcule o valor absoluto com np.abs(diff) e imprima o resultado.
+diff = np.array([-6.0, 2.5, -12.0, 0.5])
+abs_diff = np.abs(diff)
+print(abs_diff)
+print("---" * 15)
+
+# exercicio 23 - np.any() - Verifica se algum elemento do array é True. Útil para detectar a presença de falhas.
+# Dado flags = np.array([False, False, True, False]), 
+# verifique com np.any(flags) se há alguma falha e imprima o resultado.
+flags = np.array([False, False, True, False])
+tem_falha = np.any(flags)
+print(tem_falha)
+print("---" * 15)
+
+# exercicio 24 - np.all() - Verifica se todos os elementos do array são True. Útil para validar condições.
+# Dado flags = np.array([True, True, True]), 
+# verifique com np.all(flags) se todas as condições são atendidas e imprima o resultado.
+flags = np.array([True, True, True])
+todas_condicoes = np.all(flags)
+print(todas_condicoes)
+print("---" * 15)
+
+# exercicio 25 - '~' - Operador NOT bit a bit. Inverte os valores booleanos do array. Útil para criar máscaras.
+# falhas = np.array([False, True, False, True]) e valores = np.array([100, 999, 200, 999]), 
+# use ~falhas para imprimir apenas os valores válidos.
+falhas = np.array([False, True, False, True])
+valores = np.array([100, 999, 200, 999])
+valores_validos = valores[~falhas]
+print(valores_validos)
+print("---" * 15)
+
+# exercicio 26 - np.interp() - Interpolação linear. Útil para preencher valores faltantes ou corrigir falhas.
+# Dado xp = np.array([0, 2]), fp = np.array([10.0, 20.0]) e x = np.array([1.0]), 
+# estime o valor em x usando np.interp(x, xp, fp).
+xp = np.array([0, 2])
+fp = np.array([10.0, 20.0])
+x = np.array([1.0])
+valor_estimado = np.interp(x, xp, fp)
+print(valor_estimado)
+print("---" * 15)
+
+# exercicio 27 - np..column_stack() - Empilha arrays 1D como colunas em uma matriz 2D. Útil para organizar dados.
+# Dados tempo = np.array([0, 1, 2]) e temp = np.array([20.0, 21.5, 23.0]), 
+# junte-os em uma matriz 2D de 2 colunas com np.column_stack((tempo, temp)).
+tempo = np.array([0, 1, 2])
+temp = np.array([20.0, 21.5, 23.0])
+matriz_2d = np.column_stack((tempo, temp))
+print(matriz_2d)
+print("---" * 15)
+
+# exercicio 28 - np.savetxt() - Salva uma matriz em um arquivo de texto. Útil para exportar dados.
+# Usando a tabela do exercício 27, salve em "teste_sensor.csv" com delimiter=",", header="tempo,temp", comments="" e fmt=["%d", "%.1f"]. 
+# Depois, leia e imprima o conteúdo do arquivo com open("teste_sensor.csv", encoding="utf-8").
+np.savetxt("teste_sensor.csv", matriz_2d, delimiter=",", header="tempo,temp", comments="", fmt=["%d", "%.1f"])
+with open("teste_sensor.csv", encoding="utf-8") as f:
+    conteudo = f.read()
+print(conteudo)
+print("---" * 15)
